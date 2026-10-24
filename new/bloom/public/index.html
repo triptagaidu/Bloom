@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f0ff">
+  <title>Bloom ✦ A little space to grow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div id="authOverlay" class="auth-overlay hidden">
+    <div class="auth-card card">
+      <div class="auth-brand"><span class="brand-mark">✦</span> bloom<span class="brand-dot">.</span></div>
+      <h2 id="authTitle">Welcome back</h2>
+      <p id="authSubtitle" class="auth-sub">Log in to open your little corner.</p>
+      <form id="authForm" class="stack-form">
+        <label id="authNameLabel" class="hidden">Your name<input id="authName" maxlength="40" autocomplete="name" placeholder="What should we call you?"></label>
+        <label>Email<input type="email" id="authEmail" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input type="password" id="authPassword" required minlength="8" maxlength="72" autocomplete="current-password" placeholder="At least 8 characters"></label>
+        <p id="authError" class="auth-error" role="alert"></p>
+        <button id="authSubmit" class="primary-button full-width" type="submit">Log in ✧</button>
+      </form>
+      <p class="auth-switch"><span id="authSwitchText">New here?</span> <button type="button" class="text-button" id="authSwitch">Create an account</button></p>
+    </div>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="dashboard"><span class="brand-mark">✦</span> bloom<span class="brand-dot">.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page="dashboard">Home</button>
+      <button class="nav-link" data-page="habits">Habits</button>
+      <button class="nav-link" data-page="sleep">Sleep</button>
+      <button class="nav-link" data-page="workouts">Movement</button>
+      <button class="nav-link" data-page="journal">Journal</button>
+    </nav>
+    <div class="top-actions"><button id="logoutBtn" class="soft-button hidden">Log out</button><button id="themeToggle" class="icon-button" title="Change theme" aria-label="Change theme">☾</button></div>
+  </header>
+
+  <main class="shell">
+    <section id="dashboard" class="page active-page">
+      <div class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="sparkle">✧</span> YOUR LITTLE CORNER OF THE UNIVERSE</p>
+          <h1 id="welcomeTitle">Hello, Simran <span class="wave">✿</span></h1>
+          <p class="hero-subtitle">Small steps count. Be gentle with yourself today.</p>
+          <div class="hero-date" id="todayDate"></div>
+          <button class="primary-button" data-go="habits">Let’s grow today <span>↗</span></button>
+        </div>
+        <div class="moon-art" aria-hidden="true"><span class="moon">☾</span><span class="star star-a">✦</span><span class="star star-b">✧</span><span class="star star-c">·</span><span class="orbit"></span></div>
+        <div class="hero-note">“You are allowed<br>to grow slowly.”</div>
+      </div>
+
+      <div class="section-heading"><div><p class="eyebrow">A SOFT CHECK-IN</p><h2>Your space today</h2></div><span class="heading-flower">✿</span></div>
+      <div class="dashboard-grid">
+        <button class="feature-card habits-card" data-go="habits"><span class="feature-icon">☑</span><span class="feature-title">Daily habits</span><span class="feature-desc">Little promises to yourself</span><strong id="habitSummary">0% complete</strong><span class="card-arrow">↗</span><div class="mini-progress"><span id="habitBar"></span></div></button>
+        <button class="feature-card sleep-card" data-go="sleep"><span class="feature-icon">☾</span><span class="feature-title">Sleep & rest</span><span class="feature-desc">Notice your natural rhythm</span><strong id="sleepSummary">No sleep logged yet</strong><span class="card-arrow">↗</span><div class="mini-sparkline">· ｡ ˚ ･ ✧</div></button>
+        <button class="feature-card movement-card" data-go="workouts"><span class="feature-icon">♡</span><span class="feature-title">Movement</span><span class="feature-desc">Move in a way that feels good</span><strong id="workoutSummary">0 done today</strong><span class="card-arrow">↗</span><div class="mini-sparkline">⌁ ⌁ ⌁</div></button>
+        <button class="feature-card journal-card" data-go="journal"><span class="feature-icon">✎</span><span class="feature-title">Notes & affirmations</span><span class="feature-desc">A page just for your thoughts</span><strong id="journalSummary">Your thoughts belong here</strong><span class="card-arrow">↗</span><div class="mini-sparkline">✧ ✿ ✧</div></button>
+      </div>
+      <div class="bottom-note card"><span>✧</span><div><strong>A reminder for you</strong><p>You don't have to do everything. Just begin with one small thing.</p></div><span class="note-flower">❀</span></div>
+    </section>
+
+    <section id="habits" class="page">
+      <div class="page-intro"><p class="eyebrow">TINY STEPS, BIG FEELINGS</p><h1>Your weekly habits <span>✿</span></h1><p>Add your own habits and check them off as you go. Your progress updates automatically.</p></div>
+      <div class="stats-row">
+        <div class="stat-card"><span>This week</span><strong id="weeklyPercent">0%</strong><small>habits completed</small></div>
+        <div class="stat-card"><span>Completed</span><strong id="habitsDone">0</strong><small>little wins</small></div>
+        <div class="stat-card"><span>Habit goals</span><strong id="habitCount">0</strong><small>you’re working on</small></div>
+      </div>
+      <div class="card table-card">
+        <div class="card-heading"><div><h2>My habit garden</h2><p>Tap a square when you finish a habit. <strong id="weekLabel" class="week-label"></strong></p></div><button class="soft-button" id="addHabitBtn">＋ Add a habit</button></div>
+        <form id="habitForm" class="inline-form hidden"><input id="habitName" maxlength="60" placeholder="e.g. Drink 8 glasses of water" required><button class="primary-button" type="submit">Add</button><button class="soft-button" type="button" id="cancelHabit">Cancel</button></form>
+        <div class="table-wrap"><table class="habit-table"><thead><tr><th>Daily habits</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th><th></th></tr></thead><tbody id="habitRows"></tbody></table></div>
+        <div class="table-foot"><span>✧ Every tick is a tiny win.</span><button id="clearHabitChecks" class="text-button">Clear this week’s ticks</button></div>
+      </div>
+    <div class="card history-card">
+        <div class="card-heading"><div><h2>Past weeks</h2><p>Each finished week is saved here automatically. Tap a week to see the details.</p></div><span class="big-moon">✿</span></div>
+        <div id="weekHistory" class="week-history empty-state">Your finished weeks will appear here.</div>
+      </div>
+    </section>
+
+    <section id="sleep" class="page">
+      <div class="page-intro"><p class="eyebrow">REST IS PRODUCTIVE TOO</p><h1>Your sleep diary <span>☾</span></h1><p>Record when you fell asleep and woke up. Bloom will calculate the duration and plot your week.</p></div>
+      <div class="sleep-layout">
+        <div class="card sleep-form-card"><div class="card-heading"><div><h2>Log a night</h2><p>Use the date the sleep ended.</p></div><span class="big-moon">☾</span></div>
+          <form id="sleepForm" class="stack-form">
+            <label>Date<input type="date" id="sleepDate" required></label>
+            <div class="two-inputs"><label>Bedtime<input type="time" id="bedtime" required value="23:00"></label><label>Wake-up time<input type="time" id="wakeTime" required value="07:00"></label></div>
+            <label>How did you feel? <select id="sleepMood"><option>Peaceful</option><option>Okay</option><option>Tired</option><option>Restless</option></select></label>
+            <div class="duration-preview">Estimated sleep <strong id="durationPreview">8h 00m</strong></div>
+            <button class="primary-button full-width" type="submit">Save sleep entry ✧</button>
+          </form>
+        </div>
+        <div class="card chart-card"><div class="card-heading"><div><h2>Your sleep rhythm</h2><p>Hours slept each night</p></div><span class="chart-badge">Last 7 entries</span></div><div class="chart-wrap"><canvas id="sleepChart" aria-label="Sleep duration chart"></canvas></div><div class="sleep-stats"><div><span>Average sleep</span><strong id="sleepAverage">—</strong></div><div><span>Best night</span><strong id="sleepBest">—</strong></div><div><span>Entries</span><strong id="sleepEntries">0</strong></div></div></div>
+      </div>
+      <div class="card log-card"><div class="card-heading"><div><h2>Recent nights</h2><p>Your sleep notes, all in one place.</p></div></div><div id="sleepLog" class="sleep-log empty-state">Your sleep diary will appear here after your first entry.</div></div>
+    </section>
+
+    <section id="workouts" class="page">
+      <div class="page-intro"><p class="eyebrow">MOVE WITH KINDNESS</p><h1>Your movement menu <span>♡</span></h1><p>Choose movement that feels right today. Add your own workout categories and check them off.</p></div>
+      <div class="workout-top card"><div><p class="eyebrow">TODAY’S LITTLE WINS</p><h2 id="workoutProgressTitle">0 activities completed</h2><p>Consistency over perfection, always.</p></div><div class="ring-progress" id="workoutRing"><span id="workoutPercent">0%</span></div></div>
+      <div class="card workout-card"><div class="card-heading"><div><h2>My movement menu</h2><p>Make it your own: strength, cardio, stretching, or rest.</p></div><button class="soft-button" id="addWorkoutBtn">＋ Add activity</button></div>
+        <form id="workoutForm" class="inline-form hidden"><input id="workoutName" maxlength="50" placeholder="e.g. 20-minute walk" required><select id="workoutCategory"><option>Strength</option><option>Cardio</option><option>Mobility</option><option>Mindful</option><option>Rest</option><option>Other</option></select><button class="primary-button" type="submit">Add</button><button class="soft-button" type="button" id="cancelWorkout">Cancel</button></form>
+        <div id="workoutList" class="workout-list"></div>
+      </div>
+      <div class="card history-card">
+        <div class="card-heading"><div><h2>Movement diary</h2><p>Your ticks save the moment you tap them. Each day you moved is kept here.</p></div><span class="big-moon">♡</span></div>
+        <div id="workoutHistory" class="workout-history empty-state">Days you moved will be saved here, starting tomorrow.</div>
+      </div>
+      <p class="gentle-tip">✧ Rest days count. You never need to earn your rest.</p>
+    </section>
+
+    <section id="journal" class="page">
+      <div class="page-intro"><p class="eyebrow">A PAGE JUST FOR YOU</p><h1>Notes & affirmations <span>✧</span></h1><p>Leave yourself a kind note, collect affirmations, or let your thoughts spill onto the page.</p></div>
+      <div class="journal-layout">
+        <div class="card journal-editor-card"><div class="paper-top"><span>✿ BLOOM JOURNAL ✿</span><span id="journalDate"></span></div>
+          <form id="journalForm" class="journal-form"><label for="journalTitle">A title for this thought</label><input id="journalTitle" maxlength="80" placeholder="A little reminder..."><label for="journalType">This page is for</label><select id="journalType"><option>Journal</option><option>Affirmation</option><option>Gratitude</option><option>To remember</option></select><label for="journalText">Write from the heart</label><textarea id="journalText" rows="8" placeholder="Dear me, today I want to remember..." required></textarea><div class="editor-footer"><span>✧ take your time ✧</span><div class="editor-buttons"><button class="soft-button hidden" type="button" id="cancelJournalEdit">Cancel</button><button class="primary-button" type="submit" id="journalSubmit">Save this page ♡</button></div></div></form>
+        </div>
+        <div class="journal-side"><div class="affirmation-card"><span class="quote-mark">“</span><p>You are becoming someone you can be proud of, one gentle day at a time.</p><span>— a note to self ✧</span></div><div class="card saved-pages-card"><div class="card-heading"><div><h2>Saved pages</h2><p>Your little collection</p></div><span>✎</span></div><div id="journalEntries" class="journal-entries empty-state">Your saved pages will appear here.</div></div></div>
+      </div>
+    </section>
+    <footer class="footer">made with love, for your becoming <span>✧</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/api.js"></script><script src="js/app.js"></script><script src="js/habits.js"></script><script src="js/sleep.js"></script><script src="js/workouts.js"></script><script src="js/journal.js"></script><script src="js/auth.js"></script>
+</body>
+</html>
